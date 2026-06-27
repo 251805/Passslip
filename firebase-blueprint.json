@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "PassSlip": {
+      "title": "PassSlip",
+      "description": "An Individual Pass or Time Adjustment Slip and Certificate of Appearance",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique identifier of the slip"
+        },
+        "controlNo": {
+          "type": "string",
+          "description": "Unique slip control number"
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "The name of the requesting employee"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of request (YYYY-MM-DD)"
+        },
+        "requestType": {
+          "type": "string",
+          "enum": ["leave_premises", "deviate_time"],
+          "description": "Type of permission: leave premises or deviate arrival time"
+        },
+        "leavePremises": {
+          "type": "object",
+          "description": "Details if permission is to leave premises"
+        },
+        "deviateTime": {
+          "type": "object",
+          "description": "Details if permission is to deviate from fixed arrival time"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for requested deviation or leave"
+        },
+        "approvals": {
+          "type": "object",
+          "description": "Approvals from authorities (Chief of Office, Municipal Administrator)"
+        },
+        "officerOfTheDay": {
+          "type": "object",
+          "description": "Actual departure/arrival records from the Officer of the day"
+        },
+        "certificateOfAppearance": {
+          "type": "object",
+          "description": "Certificate of Appearance details if visitor is from LGU Pagbilao or similar"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "completed", "rejected"],
+          "description": "Current workflow status of the pass slip"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the document was created"
+        }
+      },
+      "required": ["controlNo", "employeeName", "date", "requestType", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/passSlips/{passSlipId}": {
+      "schema": "PassSlip",
+      "description": "Collection of Individual Pass/Time Adjustment Slips"
+    }
+  }
+}

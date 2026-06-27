@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Print CSS optimization for 80mm POS thermal receipt printing */
+@media print {
+  /* Hide every element on the page */
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  #root, 
+  #root *,
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Make the specific thermal-receipt-area and its contents visible */
+  #thermal-receipt-area,
+  #thermal-receipt-area * {
+    visibility: visible;
+  }
+  
+  /* Absolute position to place it at the top-left corner of the printer page */
+  #thermal-receipt-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 80mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Hide browser header, footer, page number details */
+  @page {
+    size: auto;
+    margin: 0;
+  }
+}
+
+/* Animations helper */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}

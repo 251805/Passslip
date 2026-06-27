@@ -1,0 +1,8 @@
+{
+  "name": "LGU Pagbilao Pass Slip Portal",
+  "description": "A digital portal to fill, sign, approve, and print Individual Pass and Time Adjustment Slips formatted for 80mm thermal receipt printers, backed by Firebase database storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
